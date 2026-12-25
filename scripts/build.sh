@@ -5,23 +5,23 @@
 ### Helper functions ###
 
 function header() {
-    echo "\033[1;34m$1\033[0m"
+    echo -e "\033[1;34m$1\033[0m"
 }
 
 function info() {
-    echo "\033[0;32m$1\033[0m"
+    echo -e "\033[0;32m$1\033[0m"
 }
 
 function debug() {
-    echo "\033[0;33m$1\033[0m"
+    echo -e "\033[0;33m$1\033[0m"
 }
 
 function success() {
-    echo "\033[0;32m$1\033[0m"
+    echo -e "\033[0;32m$1\033[0m"
 }
 
 function error() {
-    echo "\033[0;31m$1\033[0m"
+    echo -e "\033[0;31m$1\033[0m"
 }
 
 # Header
@@ -78,7 +78,7 @@ debug "Out Dir: $OutDir"
 
 AppSuffix=""
 
-if [[ AppVersion != "" ]]; then
+if [[ -n "$AppVersion" ]]; then
     AppSuffix="-v$AppVersion"
 fi
 
@@ -98,7 +98,7 @@ if [[ "$CrossBuild" = true ]]; then
       header "Building for $GOOS/$GOARCH"
       header "--------------------------"
 
-      go build -tags "$GoBuildTags" -o $OUTDIR/$AppName-$GOOS-$GOARCH$AppSuffix $cwd
+      go build -tags "$GoBuildTags" -o $OutDir/$AppName-$GOOS-$GOARCH$AppSuffix $cwd
 
       success "Built for $GOOS/$GOARCH"
     done
