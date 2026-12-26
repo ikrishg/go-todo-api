@@ -98,7 +98,12 @@ if [[ "$CrossBuild" = true ]]; then
       header "Building for $GOOS/$GOARCH"
       header "--------------------------"
 
-      go build -tags "$GoBuildTags" -o "$OutDir/$AppName-$GOOS-$GOARCH$AppSuffix" "$cwd" || exit 1
+      Ext=""
+      if [[ "$GOOS" = windows ]]; then
+          Ext=".exe"
+      fi
+
+      go build -tags "$GoBuildTags" -o "$OutDir/$AppName-$GOOS-$GOARCH$AppSuffix$Ext" "$cwd" || exit 1
 
       success "Built for $GOOS/$GOARCH"
     done
