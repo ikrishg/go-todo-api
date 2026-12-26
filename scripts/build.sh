@@ -36,7 +36,7 @@ info "Build Context: $cwd"
 
 info "Removing old binaries"
 
-rm -rf $cwd/bin
+rm -rf "$cwd/bin"
 
 success "Removed old binaries"
 
@@ -82,7 +82,7 @@ if [[ -n "$AppVersion" ]]; then
     AppSuffix="-v$AppVersion"
 fi
 
-mkdir -p $OutDir
+mkdir -p "$OutDir"
 
 if [[ "$CrossBuild" = true ]]; then
     platforms=("linux/amd64" "linux/arm64" "darwin/amd64" "darwin/arm64" "windows/amd64" "windows/arm64")
@@ -92,13 +92,13 @@ if [[ "$CrossBuild" = true ]]; then
     for platform in "${platforms[@]}"; do
       IFS='/' read -ra p <<< "$platform"
 
-      GOOS=${p[0]}
-      GOARCH=${p[1]}
+      export GOOS=${p[0]}
+      export GOARCH=${p[1]}
 
       header "Building for $GOOS/$GOARCH"
       header "--------------------------"
 
-      go build -tags "$GoBuildTags" -o $OutDir/$AppName-$GOOS-$GOARCH$AppSuffix $cwd
+      go build -tags "$GoBuildTags" -o "$OutDir/$AppName-$GOOS-$GOARCH$AppSuffix" "$cwd" || exit 1
 
       success "Built for $GOOS/$GOARCH"
     done
@@ -107,9 +107,9 @@ else
     header "Building for current platform"
     header "-----------------------------"
 
-    go build -tags "$GoBuildTags" -o $OutDir/$AppName$AppSuffix $cwd
+    go build -tags "$GoBuildTags" -o "$OutDir/$AppName$AppSuffix" "$cwd" || exit 1
 
     success "Built for current platform"
 fi
 
-cd $cwd
+cd "$cwd"

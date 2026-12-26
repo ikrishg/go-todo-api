@@ -27,7 +27,7 @@ It is written in Go and uses the [Gin](https://github.com/gin-gonic/gin) framewo
 
 There is no public deployment; run the API locally or with Docker.
 
-You need to create a `.env` file in the root directory of the project and add the following environment variables:
+With Docker, no setup is needed: Compose sets the database connection itself. To run from source, create a `.env` file in the root directory of the project and add the following environment variables:
 
 ```bash
 DATABASE_URL=<MongoDB Connection String>
@@ -45,6 +45,8 @@ The Docker Hub image is no longer published, so build it from source with the in
 ```bash
 docker compose up --build
 ```
+
+MongoDB has no password, so Compose keeps it off your machine's ports. Only the API can reach it.
 
 ### 🛠️ Building From Source
 
