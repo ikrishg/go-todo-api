@@ -7,7 +7,6 @@
   <p>Supports retrieval, creation, modification and deletion of Todos</p>
   <p>
     <a href="https://go.postman.co/collections/30796221-e1bec2da-b843-4502-8057-c2a3cb46327c"><img src="https://img.shields.io/badge/View%20Postman%20Collection-2965F1?style=for-the-badge" alt="View Postman Collection" /></a>
-    <a href="https://hub.docker.com/r/xkrishguptaa/go-todo-api"><img src="https://img.shields.io/badge/View%20On%20Dockerhub-2965F1?style=for-the-badge" alt="View On Dockerhub" /></a>
   </p>
 </div>
 
@@ -28,7 +27,7 @@ It is written in Go and uses the [Gin](https://github.com/gin-gonic/gin) framewo
 
 There is no public deployment; run the API locally or with Docker.
 
-You need to create a `.env` file in the root directory of the project and add the following environment variables:
+With Docker, no setup is needed: Compose sets the database connection itself. To run from source, create a `.env` file in the root directory of the project and add the following environment variables:
 
 ```bash
 DATABASE_URL=<MongoDB Connection String>
@@ -41,11 +40,13 @@ Make sure that the MongoDB database is running and the connection string is corr
 
 ### 🐳 Using Docker
 
-The easiest way to get started is to use Docker. You can pull the image from Dockerhub and run it using the following commands:
+The Docker Hub image is no longer published, so build it from source with the included Compose file (it also starts MongoDB):
 
 ```bash
-docker run -p 8080:8080 --env-file .env xkrishguptaa/go-todo-api
+docker compose up --build
 ```
+
+MongoDB has no password, so Compose keeps it off your machine's ports. Only the API can reach it.
 
 ### 🛠️ Building From Source
 

@@ -12,7 +12,7 @@ permissions:
   pull-requests: write
 
 env:
-  GO_VERSION: 1.21.3
+  GO_VERSION_FILE: go.mod
   APP_NAME: go-todo-api
 
 jobs:
@@ -26,7 +26,7 @@ jobs:
       - name: Setup Go
         uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
         with:
-          go-version: ${{ env.GO_VERSION }}
+          go-version-file: ${{ env.GO_VERSION_FILE }}
       - name: Install Dependencies
         run: go mod download
       - name: Verify Dependencies
@@ -44,7 +44,7 @@ jobs:
       - name: Setup Go
         uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
         with:
-          go-version: ${{ env.GO_VERSION }}
+          go-version-file: ${{ env.GO_VERSION_FILE }}
       - name: Install Dependencies
         run: go mod download
       - name: Verify Dependencies
@@ -65,7 +65,7 @@ jobs:
       - name: Setup Go
         uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
         with:
-          go-version: ${{ env.GO_VERSION }}
+          go-version-file: ${{ env.GO_VERSION_FILE }}
       - name: "Warning: No test cases"
         run: echo "Reminder to create test cases"
       - name: Install Dependencies

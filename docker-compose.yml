@@ -18,8 +18,6 @@ services:
   mongodb:
     container_name: go-todo-api_mongodb
     image: mongo:7.0@sha256:32979a1189dfdc44da3f5ed40d910495f5ad8f6f7f77556646f890a30b2d3f56
-    ports:
-      - "27017:27017"
     networks:
       - go-todo-api
     volumes:
